@@ -1,10 +1,11 @@
 """UI smoke tests using Streamlit's headless AppTest runner."""
 import pytest
+from pathlib import Path
 
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-APP = "ems.py"
+APP = str(Path(__file__).resolve().parent.parent / "ems.py")
 
 
 def test_login_page_renders():
