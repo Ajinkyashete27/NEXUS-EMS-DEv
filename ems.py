@@ -55,6 +55,7 @@ if "logged_in" not in st.session_state:
 if "username" not in st.session_state:
     st.session_state.username = ""
 
+
 # --- LOGIN & REGISTER VIEW ---
 def login_page():
     col1, col2, col3 = st.columns([1, 1.5, 1])
@@ -105,7 +106,9 @@ def login_page():
                         else:
                             st.error(msg)
 
+
 # --- MAIN DASHBOARD VIEW ---
+
 def main_app():
     with st.sidebar:
         st.title("🏢 Nexus EMS")
@@ -216,6 +219,7 @@ def main_app():
                     delete_employee(selected_id)
                     st.success("Employee deleted.")
                     st.rerun()
+
 
 # --- APP ROUTER ---
 if st.session_state.logged_in:
